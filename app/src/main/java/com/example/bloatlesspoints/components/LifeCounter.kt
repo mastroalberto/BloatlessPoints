@@ -40,7 +40,7 @@ fun LifeCounter() {
     var lifePlayer1 by rememberSaveable { mutableIntStateOf(20) }
     var lifePlayer2 by rememberSaveable { mutableIntStateOf(20) }
 
-    var isAmoledMode by remember { mutableStateOf(false) }
+    var isAmoledMode by rememberSaveable { mutableStateOf(false) }
 
     val context = LocalContext.current
     val sensorManager = remember { context.getSystemService(Context.SENSOR_SERVICE) as SensorManager }

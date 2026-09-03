@@ -1,12 +1,14 @@
 package com.example.bloatlesspoints.components
 
 import android.content.Context
+import android.content.res.Configuration
 import android.hardware.Sensor
 import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
 import android.hardware.SensorManager
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.CircleShape
@@ -22,24 +24,29 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import kotlin.math.sqrt
 
 @Composable
 fun LifeCounter() {
-    var lifePlayer1 by remember { mutableIntStateOf(20) }
-    var lifePlayer2 by remember { mutableIntStateOf(20) }
+    var lifePlayer1 by rememberSaveable { mutableIntStateOf(20) }
+    var lifePlayer2 by rememberSaveable { mutableIntStateOf(20) }
 
     var isAmoledMode by remember { mutableStateOf(false) }
 
     val context = LocalContext.current
     val sensorManager = remember { context.getSystemService(Context.SENSOR_SERVICE) as SensorManager }
+
+    val configuration = LocalConfiguration.current
+    val isLandscape = configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
 
     DisposableEffect(Unit) {
         val accelerometer = sensorManager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)
@@ -92,41 +99,80 @@ fun LifeCounter() {
 
     val backgroundColor = if (isAmoledMode) Color.Black else MaterialTheme.colorScheme.background
 
-    Column(
-        Modifier
-            .fillMaxSize()
-            .background(backgroundColor)
-    ) {
-        PlayerPanel(
-            modifier = Modifier
-                .weight(1f)
-                .rotate(180f),
-            life = lifePlayer1,
-            onLifeChange = { lifePlayer1 = it },
-            isAmoledMode = isAmoledMode
-        )
-        IconButton(
-            onClick = { isAmoledMode = !isAmoledMode },
-            modifier = Modifier
-                .align(Alignment.CenterHorizontally)
-                .background(
-                    color = if (isAmoledMode) Color(0xFF222222) else Color.White,
-                    shape = CircleShape
-                )
-                .padding(4.dp)
+    if (isLandscape) {
+        Row(
+            Modifier
+                .fillMaxSize()
+                .background(backgroundColor)
         ) {
-            Icon(
-                imageVector = if (isAmoledMode) Icons.Default.LightMode else Icons.Default.DarkMode,
-                contentDescription = "Cambia Tema",
-                tint = if (isAmoledMode) Color.White else Color.Black
+            PlayerPanel(
+                modifier = Modifier
+                    .weight(1f),
+                life = lifePlayer1,
+                onLifeChange = { lifePlayer1 = it },
+                isAmoledMode = isAmoledMode
+            )
+            IconButton(
+                onClick = { isAmoledMode = !isAmoledMode },
+                modifier = Modifier
+                    .align(Alignment.CenterVertically)
+                    .background(
+                        color = if (isAmoledMode) Color(0xFF222222) else Color.White,
+                        shape = CircleShape
+                    )
+                    .padding(4.dp)
+            ) {
+                Icon(
+                    imageVector = if (isAmoledMode) Icons.Default.LightMode else Icons.Default.DarkMode,
+                    contentDescription = "Cambia Tema",
+                    tint = if (isAmoledMode) Color.White else Color.Black
+                )
+            }
+            PlayerPanel(
+                modifier = Modifier
+                    .weight(1f),
+                life = lifePlayer2,
+                onLifeChange = { lifePlayer2 = it },
+                isAmoledMode = isAmoledMode
             )
         }
-        PlayerPanel(
-            modifier = Modifier
-                .weight(1f),
-            life = lifePlayer2,
-            onLifeChange = { lifePlayer2 = it },
-            isAmoledMode = isAmoledMode
-        )
+    } else {
+        Column(
+            Modifier
+                .fillMaxSize()
+                .background(backgroundColor)
+        ) {
+            PlayerPanel(
+                modifier = Modifier
+                    .weight(1f)
+                    .rotate(180f),
+                life = lifePlayer1,
+                onLifeChange = { lifePlayer1 = it },
+                isAmoledMode = isAmoledMode
+            )
+            IconButton(
+                onClick = { isAmoledMode = !isAmoledMode },
+                modifier = Modifier
+                    .align(Alignment.CenterHorizontally)
+                    .background(
+                        color = if (isAmoledMode) Color(0xFF222222) else Color.White,
+                        shape = CircleShape
+                    )
+                    .padding(4.dp)
+            ) {
+                Icon(
+                    imageVector = if (isAmoledMode) Icons.Default.LightMode else Icons.Default.DarkMode,
+                    contentDescription = "Cambia Tema",
+                    tint = if (isAmoledMode) Color.White else Color.Black
+                )
+            }
+            PlayerPanel(
+                modifier = Modifier
+                    .weight(1f),
+                life = lifePlayer2,
+                onLifeChange = { lifePlayer2 = it },
+                isAmoledMode = isAmoledMode
+            )
+        }
     }
 }

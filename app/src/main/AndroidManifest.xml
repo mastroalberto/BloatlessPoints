@@ -16,12 +16,14 @@
             android:exported="true"
             android:label="@string/app_name"
             android:theme="@style/Theme.BloatlessPoints"
-            android:windowSoftInputMode="adjustResize">
+            android:windowSoftInputMode="adjustResize"
+            tools:ignore="ExtraText">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
         </activity>
     </application>
 

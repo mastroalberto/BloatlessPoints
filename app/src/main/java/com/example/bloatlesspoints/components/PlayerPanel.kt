@@ -24,7 +24,7 @@ import androidx.compose.ui.unit.sp
 fun PlayerPanel(
     modifier: Modifier = Modifier,
     life: Int,
-    onLifeChange: (Int) -> Unit, // Callback per comunicare al padre il cambiamento
+    onLifeChange: (Int) -> Unit, // Callback for updating the life
     isAmoledMode: Boolean = false
 ) {
     val cardBackgroundColor = if (isAmoledMode) Color.Black else MaterialTheme.colorScheme.surfaceVariant

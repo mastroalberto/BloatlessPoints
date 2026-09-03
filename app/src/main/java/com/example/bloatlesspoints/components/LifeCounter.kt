@@ -108,12 +108,12 @@ fun LifeCounter() {
         IconButton(
             onClick = { isAmoledMode = !isAmoledMode },
             modifier = Modifier
-                .align(Alignment.CenterHorizontally) // Questo lo centra perfettamente nello schermo!
+                .align(Alignment.CenterHorizontally)
                 .background(
                     color = if (isAmoledMode) Color(0xFF222222) else Color.White,
                     shape = CircleShape
                 )
-                .padding(4.dp) // Leggero margine interno
+                .padding(4.dp)
         ) {
             Icon(
                 imageVector = if (isAmoledMode) Icons.Default.LightMode else Icons.Default.DarkMode,

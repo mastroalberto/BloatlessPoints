@@ -7,6 +7,7 @@ import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
 import android.hardware.SensorManager
 import androidx.compose.foundation.background
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -40,7 +41,14 @@ fun LifeCounter() {
     var lifePlayer1 by rememberSaveable { mutableIntStateOf(20) }
     var lifePlayer2 by rememberSaveable { mutableIntStateOf(20) }
 
-    var isAmoledMode by rememberSaveable { mutableStateOf(false) }
+    val systemInDarkTheme = isSystemInDarkTheme()
+    var lastSystemInDarkTheme by rememberSaveable { mutableStateOf(systemInDarkTheme) }
+    var isAmoledMode by rememberSaveable { mutableStateOf(systemInDarkTheme) }
+
+    if (systemInDarkTheme != lastSystemInDarkTheme) {
+        lastSystemInDarkTheme = systemInDarkTheme
+        isAmoledMode = systemInDarkTheme
+    }
 
     val context = LocalContext.current
     val sensorManager = remember { context.getSystemService(Context.SENSOR_SERVICE) as SensorManager }

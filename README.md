@@ -29,7 +29,7 @@
 1. Go to the [**Releases**](https://github.com/mastroalberto/BloatlessPoints/releases) page.
 2. Download the latest `.apk` file.
 3. Install it on your Android device (you may need to allow installation from unknown sources).
-4. Open the app and start playing—no setup required!
+4. Open the app and start playing, no setup required!
 
 ## ❓ FAQ
 

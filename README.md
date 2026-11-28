@@ -13,14 +13,16 @@
 
 ## 📖 Overview
 
-**BloatlessPoints** is a lightweight, distraction-free life point tracker designed for *Magic: The Gathering*. Built with simplicity in mind, it gives you just the essentials to track your match, no ads, no unnecessary animations, and no bloat.
+**BloatlessPoints** is a lightweight, distraction free life point tracker designed for *Magic: The Gathering*. Built with simplicity in mind, it gives you just the essentials to track your match, no ads, no unnecessary animations, and no bloat.
 
 ## ✨ Features
 
 * **Clean Life Tracking:** Fast and intuitive life point counter.
 * **Light & Dark Mode:** Seamless theme switching to suit any lighting condition.
 * **Shake to Reset:** Quickly reset life totals between games with a simple shake of your device.
-* **Zero Permissions:** Completely offline and privacy-friendly—requires no special permissions to run.
+* **Zero Permissions:** Completely offline and privacy friendly, requires no special permissions to run.
+<img width="6912" height="3456" alt="BloatlessPoints screenshots" src="https://github.com/user-attachments/assets/8c44b953-e046-4a71-b2fb-550a387d8c00" />
+
 
 ## 📥 Installation
 
@@ -32,7 +34,7 @@
 ## ❓ FAQ
 
 **Does this app support Commander (EDH) or multiplayer?**  
-Kinda, at the moment BloatlessPoints supports **custom base life points**, perfect for formats like **centurion** or custom made ones, but at the moment it does not support 4 player life total tracking :(
+Kinda, at the moment BloatlessPoints supports **custom base life points**, perfect for formats like **Centurion** or custom made ones, but at the moment it does not support 4 player life total tracking :(
 
 **Why does it require no permissions?**  
 Because a life counter shouldn't need access to your contacts, location, or internet connection.

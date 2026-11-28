@@ -2,18 +2,24 @@ package com.example.bloatlesspoints.components
 
 import android.content.Context
 import android.content.res.Configuration
+import android.graphics.drawable.Icon
 import android.hardware.Sensor
 import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
 import android.hardware.SensorManager
 import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Autorenew
 import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.LightMode
 import androidx.compose.material3.Icon
@@ -31,6 +37,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
@@ -55,6 +62,11 @@ fun LifeCounter() {
 
     val configuration = LocalConfiguration.current
     val isLandscape = configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
+
+    fun resetLifeCounters() {
+        lifePlayer1 = 20
+        lifePlayer2 = 20
+    }
 
     DisposableEffect(Unit) {
         val accelerometer = sensorManager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)
@@ -158,21 +170,40 @@ fun LifeCounter() {
                 onLifeChange = { lifePlayer1 = it },
                 isAmoledMode = isAmoledMode
             )
-            IconButton(
-                onClick = { isAmoledMode = !isAmoledMode },
-                modifier = Modifier
-                    .align(Alignment.CenterHorizontally)
-                    .background(
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceEvenly,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                IconButton(
+                    onClick = { isAmoledMode = !isAmoledMode },
+                    modifier = Modifier
+                        .background(
+                            color = if (isAmoledMode) Color(0xFF222222) else Color.White,
+                            shape = CircleShape
+                        )
+                        .padding(4.dp)
+                ) {
+                    Icon(
+                        imageVector = if (isAmoledMode) Icons.Default.LightMode else Icons.Default.DarkMode,
+                        contentDescription = "Cambia Tema",
+                        tint = if (isAmoledMode) Color.White else Color.Black
+                    )
+                }
+                IconButton(
+                    onClick = { resetLifeCounters() },
+                    modifier = Modifier.background(
                         color = if (isAmoledMode) Color(0xFF222222) else Color.White,
                         shape = CircleShape
                     )
-                    .padding(4.dp)
-            ) {
-                Icon(
-                    imageVector = if (isAmoledMode) Icons.Default.LightMode else Icons.Default.DarkMode,
-                    contentDescription = "Cambia Tema",
-                    tint = if (isAmoledMode) Color.White else Color.Black
-                )
+                        .padding(4.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Autorenew,
+                        contentDescription = "Reset life counters",
+                        tint = if (isAmoledMode) Color.White else Color.Black,
+                    )
+                }
             }
             PlayerPanel(
                 modifier = Modifier

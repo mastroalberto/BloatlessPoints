@@ -36,9 +36,11 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.bloatlesspoints.LifeCounterViewModel
+import com.example.bloatlesspoints.R
 import kotlin.math.sqrt
 
 @Composable
@@ -134,7 +136,7 @@ fun LifeCounter(viewModel: LifeCounterViewModel = viewModel()) {
                 ) {
                     Icon(
                         imageVector = if (viewModel.isAmoledMode) Icons.Default.LightMode else Icons.Default.DarkMode,
-                        contentDescription = "Cambia Tema",
+                        contentDescription = stringResource(R.string.cd_change_theme),
                         tint = buttonTint
                     )
                 }
@@ -146,7 +148,7 @@ fun LifeCounter(viewModel: LifeCounterViewModel = viewModel()) {
                 ) {
                     Icon(
                         imageVector = Icons.Default.Autorenew,
-                        contentDescription = "Reset",
+                        contentDescription = stringResource(R.string.cd_reset),
                         tint = buttonTint
                     )
                 }
@@ -158,7 +160,7 @@ fun LifeCounter(viewModel: LifeCounterViewModel = viewModel()) {
                 ) {
                     Icon(
                         imageVector = Icons.Default.Edit,
-                        contentDescription = "Modifica punti vita",
+                        contentDescription = stringResource(R.string.modify_lifepoints),
                         tint = buttonTint
                     )
                 }
@@ -197,7 +199,7 @@ fun LifeCounter(viewModel: LifeCounterViewModel = viewModel()) {
                 ) {
                     Icon(
                         imageVector = if (viewModel.isAmoledMode) Icons.Default.LightMode else Icons.Default.DarkMode,
-                        contentDescription = "Cambia Tema",
+                        contentDescription = stringResource(R.string.cd_change_theme),
                         tint = buttonTint
                     )
                 }
@@ -209,7 +211,7 @@ fun LifeCounter(viewModel: LifeCounterViewModel = viewModel()) {
                 ) {
                     Icon(
                         imageVector = Icons.Default.Autorenew,
-                        contentDescription = "Reset",
+                        contentDescription = stringResource(R.string.cd_reset),
                         tint = buttonTint
                     )
                 }
@@ -221,7 +223,7 @@ fun LifeCounter(viewModel: LifeCounterViewModel = viewModel()) {
                 ) {
                     Icon(
                         imageVector = Icons.Default.Edit,
-                        contentDescription = "Modifica punti vita",
+                        contentDescription = stringResource(R.string.modify_lifepoints),
                         tint = buttonTint
                     )
                 }

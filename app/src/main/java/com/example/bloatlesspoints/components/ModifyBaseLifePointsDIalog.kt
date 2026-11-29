@@ -19,8 +19,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import com.example.bloatlesspoints.LifeCounterViewModel
+import com.example.bloatlesspoints.R
 
 @Composable
 fun ModifyBaseLifePointsDialog(
@@ -43,10 +45,10 @@ fun ModifyBaseLifePointsDialog(
         icon = {
             Icon(
                 Icons.Default.Edit,
-                contentDescription = "Modifica punti vita"
+                contentDescription = stringResource(R.string.modify_base_lifepoints)
             )
         },
-        title = { Text("Punti vita di partenza") },
+        title = { Text(stringResource(R.string.modify_base_lifepoints)) },
         text = {
             OutlinedTextField(
                 value = text,
@@ -55,7 +57,7 @@ fun ModifyBaseLifePointsDialog(
                         text = newValue
                     }
                 },
-                label = { Text("Punti vita") },
+                label = { Text(stringResource(R.string.life_points)) },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
@@ -78,7 +80,7 @@ fun ModifyBaseLifePointsDialog(
                     if (newLife > 0) onConfirmation(newLife)
                 }
             ) {
-                Text("Conferma")
+                Text(stringResource(R.string.action_confirm))
             }
         },
         dismissButton = {
@@ -87,10 +89,10 @@ fun ModifyBaseLifePointsDialog(
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 TextButton(onClick = onResetToDefault) {
-                    Text("Default (${LifeCounterViewModel.DEFAULT_LIFE})")
+                    Text(stringResource(R.string.default_val, LifeCounterViewModel.DEFAULT_LIFE))
                 }
                 TextButton(onClick = onDismissRequest) {
-                    Text("Annulla")
+                    Text(stringResource(R.string.action_cancel))
                 }
             }
         }

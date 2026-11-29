@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_change_theme">Cambia tema</string>
+    <string name="modify_lifepoints">Modifica punti vita</string>
+    <string name="modify_base_lifepoints">Punti vita di partenza</string>
+    <string name="life_points">punti vita</string>
+    <string name="action_confirm">conferma</string>
+    <string name="action_cancel">annulla</string>
+    <string name="default_val">Default (%d)</string>
+</resources>

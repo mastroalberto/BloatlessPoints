@@ -1,3 +1,11 @@
 <resources>
     <string name="app_name">BloatlessPoints</string>
+    <string name="cd_change_theme">Change theme</string>
+    <string name="cd_reset" translatable="false">Reset</string>
+    <string name="modify_lifepoints">Modify life points</string>
+    <string name="modify_base_lifepoints">Base life points</string>
+    <string name="life_points">life points</string>
+    <string name="action_confirm">confirm</string>
+    <string name="action_cancel">cancel</string>
+    <string name="default_val">Default (%d)</string>
 </resources>

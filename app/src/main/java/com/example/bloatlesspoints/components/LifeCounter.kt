@@ -55,7 +55,8 @@ fun LifeCounter(viewModel: LifeCounterViewModel = viewModel()) {
     }
 
     val context = LocalContext.current
-    val sensorManager = remember { context.getSystemService(Context.SENSOR_SERVICE) as SensorManager }
+    val sensorManager =
+        remember { context.getSystemService(Context.SENSOR_SERVICE) as SensorManager }
 
     val configuration = LocalConfiguration.current
     val isLandscape = configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
@@ -97,7 +98,8 @@ fun LifeCounter(viewModel: LifeCounterViewModel = viewModel()) {
         }
     }
 
-    val backgroundColor = if (viewModel.isAmoledMode) Color.Black else MaterialTheme.colorScheme.background
+    val backgroundColor =
+        if (viewModel.isAmoledMode) Color.Black else MaterialTheme.colorScheme.background
     val buttonBackground = if (viewModel.isAmoledMode) Color(0xFF222222) else Color.White
     val buttonTint = if (viewModel.isAmoledMode) Color.White else Color.Black
 
@@ -121,7 +123,7 @@ fun LifeCounter(viewModel: LifeCounterViewModel = viewModel()) {
                 modifier = Modifier.weight(1f),
                 life = viewModel.lifePlayer1,
                 onLifeChange = { viewModel.updateLifePlayer1(it) },
-                isAmoledMode = viewModel.isAmoledMode
+                isAmoledMode = viewModel.isAmoledMode,
             )
             Column(
                 modifier = Modifier.align(Alignment.CenterVertically),
@@ -169,7 +171,7 @@ fun LifeCounter(viewModel: LifeCounterViewModel = viewModel()) {
                 modifier = Modifier.weight(1f),
                 life = viewModel.lifePlayer2,
                 onLifeChange = { viewModel.updateLifePlayer2(it) },
-                isAmoledMode = viewModel.isAmoledMode
+                isAmoledMode = viewModel.isAmoledMode,
             )
         }
     } else {
@@ -233,7 +235,7 @@ fun LifeCounter(viewModel: LifeCounterViewModel = viewModel()) {
                     .weight(1f),
                 life = viewModel.lifePlayer2,
                 onLifeChange = { viewModel.updateLifePlayer2(it) },
-                isAmoledMode = viewModel.isAmoledMode
+                isAmoledMode = viewModel.isAmoledMode,
             )
         }
     }

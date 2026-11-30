@@ -7,7 +7,6 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 
 class LifeCounterViewModel : ViewModel() {
-
     companion object {
         const val DEFAULT_LIFE = 20
     }

@@ -30,7 +30,7 @@ fun ModifyBaseLifePointsDialog(
     isAmoledMode: Boolean,
     onDismissRequest: () -> Unit,
     onConfirmation: (Int) -> Unit,
-    onResetToDefault: () -> Unit
+    onResetToDefault: () -> Unit,
 ) {
     var text by remember { mutableStateOf(currentBaseLife.toString()) }
 
@@ -48,7 +48,7 @@ fun ModifyBaseLifePointsDialog(
                 contentDescription = stringResource(R.string.modify_base_lifepoints)
             )
         },
-        title = { Text(stringResource(R.string.modify_base_lifepoints)) },
+        title = { Text(stringResource(R.string.modify_base_lifepoints))},
         text = {
             OutlinedTextField(
                 value = text,
@@ -80,7 +80,10 @@ fun ModifyBaseLifePointsDialog(
                     if (newLife > 0) onConfirmation(newLife)
                 }
             ) {
-                Text(stringResource(R.string.action_confirm))
+                Text(
+                    stringResource(R.string.action_confirm),
+                    color = contentColor
+                )
             }
         },
         dismissButton = {
@@ -88,11 +91,19 @@ fun ModifyBaseLifePointsDialog(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                TextButton(onClick = onResetToDefault) {
-                    Text(stringResource(R.string.default_val, LifeCounterViewModel.DEFAULT_LIFE))
+                TextButton(
+                    onClick = onResetToDefault,
+                ) {
+                    Text(
+                        stringResource(R.string.default_val, LifeCounterViewModel.DEFAULT_LIFE),
+                        color = contentColor
+                    )
                 }
                 TextButton(onClick = onDismissRequest) {
-                    Text(stringResource(R.string.action_cancel))
+                    Text(
+                        stringResource(R.string.action_cancel),
+                        color = contentColor
+                    )
                 }
             }
         }
